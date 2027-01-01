@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm-veltra"
+version = "0.1.0"
+description = "Veltra CPU engine as a tetnic-vllm model: vLLM seats, paged KV and prefix caching around Veltra's kernels"
+requires-python = ">=3.10"
+
+[project.entry-points."vllm.general_plugins"]
+veltra = "vllm_veltra:register"
+
+[tool.setuptools]
+packages = ["vllm_veltra"]
