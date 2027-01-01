@@ -9,6 +9,7 @@ The two engines here were made by others, and the credit for them is theirs. Our
 | [3. Veltra inside our engine](3-veltra-in-tetnic-vllm.md) | paged conversations, shared beginnings, several people at once | works in tests; the newest part isn't in this repository yet |
 | [4. The helper at every temperature](4-helper-at-every-temperature.md) | the helper model also speeds up lively answers | works in tests; not in this repository yet |
 | [5. One fused service](5-fused-service.md) | qwen4_fast and Veltra as one program, for processor and graphics card | designed, not built yet |
+| [6. Dory and LFM on a Mac and on Linux](6-small-models-on-mac-and-linux.md) | two small models in our own engine, on Apple's graphics chip or a plain processor | tested; the source isn't in this repository yet |
 
 Ready-made start scripts for both engines are in [start](../start), and the full designs in [plans](../plans/README.md).
 
