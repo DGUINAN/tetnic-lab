@@ -29,10 +29,20 @@ Qwen4-35B-A3B in 4 bit (Q4_K), no graphics card, all experts in use. The model f
 | Xeon E5-2696 v3, one of two processors, 16 threads | our memory split, see `CHANGES.md` | 17.3 |
 | Ryzen 9 5950X, 16 cores | no helper model | 18.9 |
 
+**Our start script, tried on 2027-01-01:** one Xeon E5-2699 v3 from 2014 with a single memory area, 18 threads, three questions (a story, code, an explanation) of up to 400 tokens at temperature 0, measured from the question to the last word:
+
+| Helper | Tokens per second, all three together |
+|---|---|
+| off | 12.7 |
+| EAGLE-3 | 15.6 |
+| EAGLE-3 and MTP (the script's choice here) | 15.5 |
+
+The text was the same in all runs, character by character.
+
 Veltra also has faster settings that leave out some of the experts (`--apex` and others). We don't use them and give no numbers for them.
 
 ## Several people at once
 
 - qwen4_fast has one seat. The others wait in line.
 - Veltra's own server: not measured by us yet.
-- Veltra inside our engine (experimental), one Xeon processor, different questions: 16 tokens per second for one person, 22 in total for two, 28 for four, 34 for eight.
+- Veltra inside our engine (experimental), one Xeon processor, different questions: 16 tokens per second for one person, 22 in total for two, 28 for four, 34 for eight. The shared step behind these numbers isn't in this repository yet, see [our-work](our-work/3-veltra-in-tetnic-vllm.md).

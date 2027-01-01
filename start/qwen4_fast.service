@@ -1,0 +1,17 @@
+# qwen4_fast as a service that starts with the computer. Adapt User and the folder, then:
+#   sudo cp start/qwen4_fast.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now qwen4_fast
+# Start the script once by hand first, so that you see what it chooses.
+[Unit]
+Description=qwen4_fast behind a tetnic
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=CHANGE-ME
+WorkingDirectory=/opt/tetnic-lab
+ExecStart=/opt/tetnic-lab/start/qwen4_fast.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

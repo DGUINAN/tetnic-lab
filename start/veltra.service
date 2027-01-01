@@ -1,0 +1,17 @@
+# Veltra as a service that starts with the computer. Adapt User and the folder, then:
+#   sudo cp start/veltra.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now veltra
+# Start the script once by hand first, so that you see what it chooses.
+[Unit]
+Description=Veltra behind a tetnic
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=CHANGE-ME
+WorkingDirectory=/opt/tetnic-lab/engines/veltra
+ExecStart=/opt/tetnic-lab/start/veltra.sh models/qwen4-35b-a3b.vlt
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

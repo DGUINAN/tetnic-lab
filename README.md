@@ -1,4 +1,8 @@
-# Fast engines for a tetnic
+<p align="center"><img src="images/jag.png" width="140" alt="Jag, the small dragon who helps you in tetnic"></p>
+
+# The tetnic lab: fast engines for a tetnic
+
+<p align="center"><a href="https://github.com/DGUINAN/tetnic"><b>tetnic</b></a>, an AI that lives with you · <a href="https://github.com/DGUINAN/tetnic-vllm"><b>tetnic-vllm</b></a>, our engine · <a href="https://github.com/DGUINAN/tetnic-apps"><b>tetnic-apps</b></a>, the phone apps</p>
 
 Qwen4-35B-A3B on a 12 GB RTX 3060: **88 tokens per second, and 145 to 313 with a helper model.** Without any graphics card: up to **23**. This is our lab: engines we find exciting, how to put them next to a tetnic, and what we measured.
 
@@ -15,6 +19,15 @@ Here are two very fast engines, ready to snap on:
 - **qwen4_fast**, unchanged, runs Qwen4-35B-A3B on a small graphics card.
 
 You add them to a tetnic as a proxy. The tetnic itself needs no update.
+
+**What you find here**
+
+| | |
+|---|---|
+| [Results](#models-hardware-and-results) | which model on which computer, and how fast |
+| [Start it](#how-to-use-them-with-a-tetnic) | one script for each engine, and a check whether it's ready for a tetnic |
+| [Our own work](our-work/README.md) | how we join these engines with each other and with ours, one short page for each piece |
+| [Plans](plans/README.md) | the design and the engineering plans: one fused service, and the way into our own engine |
 
 ## Models, hardware and results
 
@@ -45,7 +58,13 @@ You need a running [tetnic](https://github.com/DGUINAN/tetnic) and its administr
 
 ### 1a. qwen4_fast
 
-Start it on the same computer as the tetnic, from this repository:
+On the same computer as the tetnic, from this repository:
+
+```bash
+start/qwen4_fast.sh
+```
+
+The first time it sets everything up, which means a download of many gigabytes. After that it only starts the engine. The same by hand:
 
 ```bash
 cd engines/qwen4_fast
@@ -84,13 +103,37 @@ build/veltra convert hf/qwen4-35b-a3b --gguf gguf/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4
 
 Don't leave out the `cp` line: the converter looks for the tokenizer and the chat template in the main folder, and tool calls depend on that template.
 
-Then:
+If you like, fetch the helper model as well (37 MB, made by Veltra's author):
+
+```bash
+curl -L -o models/qwen4_eagle3.e3 https://huggingface.co/mrretslav/veltra-qwen4-35b-a3b-eagle3-v5/resolve/main/qwen4_eagle3_v5_d_v32768_i2560.e3
+```
+
+Then start it:
+
+```bash
+../../start/veltra.sh models/qwen4-35b-a3b.vlt
+```
+
+The script looks at your processor and memory, chooses the settings that were best in our measurements, and prints what it chose. If a `.e3` file lies next to the model, it uses it. With `DRY=1` in front it only shows the command. Everything can be set by hand; the list is at the top of the script.
+
+The same by hand, in its simplest form:
 
 ```bash
 build/veltra-server --model models/qwen4-35b-a3b.vlt --host 127.0.0.1 --port 8131 --threads 8 --ctx 32768
 ```
 
 Set `--threads` to the number of real cores of your processor. Don't leave out `--ctx`: Veltra's own default is 4096 tokens, and your tetnic already uses about 2,900 of them for its instructions and tools. With a helper model: add `--eagle3-draft <file>`. We don't use the `--apex` settings; they leave out part of the model.
+
+### Is it ready?
+
+```bash
+start/check.sh http://127.0.0.1:8131
+```
+
+It asks the engine for its name, a short answer, a streamed answer and a tool call, and says "ok" to each. For qwen4_fast the port is 8130.
+
+**To start it with the computer:** [start/veltra.service](start/veltra.service) and [start/qwen4_fast.service](start/qwen4_fast.service) are ready to be adapted.
 
 ### 2. Tell the tetnic
 
@@ -177,6 +220,10 @@ What a proxy can't pass on is the work inside our own engine, [tetnic-vllm](http
 **The most important difference is many people at once.** Engines built for top speed usually serve one conversation at a time, or only a few. qwen4_fast has one seat: while it answers one person, the others wait in line. That is fine for one person at home. For a family, a team or several agents working together, our own engine is the better choice.
 
 We get excited when other open source solves an important problem, and we try to bring it in. That is what is happening with these two.
+
+## Our own work
+
+The engines are the work of others. What we add is the joining, and in places it's only convenience and good settings: making the engines fit for agents, letting them share pages and beginnings with our own engine, and fusing both into one service. Each piece has a short page, with what it is, how we did it, how to run it and how it becomes a first-class endpoint in a tetnic: **[our-work](our-work/README.md)**. The long versions are in **[plans](plans/README.md)**.
 
 ## Why they are here
 
