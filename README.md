@@ -121,9 +121,43 @@ Choose the new name in the chat and ask something. The first answer can take a w
 
 ## The helper model
 
-Think of a wise but slow writer with a quick assistant. The big model normally writes one word at a time, and each word costs it a full round of thinking. The helper is a tiny model that guesses the next few words. The big model checks all of them in one round, keeps the ones it would have written itself, and carries on from the first wrong one.
+Think of a wise but slow writer with a quick assistant. The large model writes one word at a time, and every word costs it a full round of thinking. Most of that round is spent fetching the model out of memory, so checking several words in one round takes only a little longer than writing one.
 
-The text stays the big model's. It just gets finished sooner, most of all when it is predictable: 88 tokens per second become 145 with prose and 313 when changing code that is already there.
+That's what the helper is for. It's a tiny model that runs ahead and guesses the next few words. The large model checks them all in one round.
+
+**An example.** The large model has written "The capital of" and wants to go on with "France is Paris."
+
+| Step | What happens |
+|---|---|
+| The helper guesses | France · is · Paris · and |
+| The large model checks | France ✓ · is ✓ · Paris ✓ · and ✗ |
+| It puts in its own word | a full stop instead of "and" |
+| Result | **four words in one round instead of four rounds** |
+
+Then the guessing starts again from there.
+
+**Does the answer get worse?** No. The helper only suggests; the large model decides every word. In our four tests with qwen4_fast, the text was exactly the same with and without the helper.
+
+**How much faster is it?** That depends on how easy the text is to guess. Tokens per second with qwen4_fast on an RTX 3060:
+
+| Text | Without | With the helper |
+|---|---|---|
+| prose | 88 | 145 |
+| code | 88 | 226 |
+| changing code that is already there | 87 | 313 |
+
+(A token is a word or a piece of one.)
+
+**There are several kinds of helpers:**
+
+| Kind | How it guesses | Used here by |
+|---|---|---|
+| DFlash2 | a small separate model that guesses a whole group of words at once | qwen4_fast |
+| EAGLE-3 | a small separate model that guesses one word after another | Veltra |
+| MTP | a small extra part of the large model itself | Veltra |
+| Looking up | no model at all: it finds the same passage earlier in the text and suggests what came next | qwen4_fast |
+
+None of these was invented by us. They can be combined: looking up is made for text that repeats, and the small models can also guess new text.
 
 The helper needs a little space on the card or in memory. You can switch it on and off:
 
