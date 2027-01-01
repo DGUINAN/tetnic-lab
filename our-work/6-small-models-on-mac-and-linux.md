@@ -28,7 +28,7 @@ At first we were slower: work on our Metal path brought LFM from 34 to 74 tokens
 
 ## How to run it
 
-**The source isn't in this repository yet.** It's built and tested, and we're preparing it. On Linux it has already worked behind the published tetnic 1.0. On a Mac the engine itself is tested, but not yet together with a tetnic.
+The source, the steps to build it and a start script are in [engines/small](../engines/small/README.md). It's early work. On Linux it has already worked behind the published tetnic 1.0. On a Mac the engine itself is tested, but not yet together with a tetnic.
 
 ## On the way to a first-class endpoint
 

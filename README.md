@@ -27,7 +27,7 @@ You add them to a tetnic as a proxy. The tetnic itself needs no update.
 | [Results](#models-hardware-and-results) | which model on which computer, and how fast |
 | [Start it](#how-to-use-them-with-a-tetnic) | one script for each engine, and a check whether it's ready for a tetnic |
 | [Our own work](our-work/README.md) | how we join these engines with each other and with ours, one short page for each piece |
-| [Dory and LFM on a Mac and on Linux](our-work/6-small-models-on-mac-and-linux.md) | two small models in our own engine, with the [engineering plan](plans/dory-and-lfm/ENGINEERING-PLAN.md) |
+| [Dory and LFM on a Mac and on Linux](our-work/6-small-models-on-mac-and-linux.md) | two small models in our own engine: [source and guide](engines/small/README.md), and the [engineering plan](plans/dory-and-lfm/ENGINEERING-PLAN.md) |
 | [Plans](plans/README.md) | the design and the engineering plans: one fused service, and the way into our own engine |
 
 ## Models, hardware and results

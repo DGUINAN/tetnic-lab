@@ -56,7 +56,7 @@ The small engine is our own code for the two models, on top of the open library 
 
 | Step | What you have afterwards | Apple | Linux | State |
 |---|---|---|---|---|
-| 1 | the source of the small engine in the open | ✓ | ✓ | code is built and tested, being prepared |
+| 1 | the source of the small engine in the open | ✓ | ✓ | **done**: [engines/small](../../engines/small/README.md) |
 | 2 | LFM behind a tetnic on a Mac | ✓ | done | next |
 | 3 | pages for conversations, Dory first | ✓ | ✓ | **started** |
 | 4 | shared beginnings | ✓ | ✓ | after 3 |

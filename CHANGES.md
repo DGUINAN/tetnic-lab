@@ -13,3 +13,7 @@ Based on the authors' version `1886f75` of 2026-12-21. Our changes:
 - **Guide for converting Qwen4:** the download commands work with the current `hf` tool, and the tokenizer files are copied to where the converter looks for them. We ran the whole conversion once with the `UD-Q4_K_XL` files, on Linux.
 - **Computers with two processors:** with `VELTRA_NUMA_SPLIT=1`, each half of the processor reads its half of the model from its own memory. Experimental.
 - **Towards tetnic-vllm:** paged conversation memory, a step-by-step interface (`vt_*`) and a vLLM plugin (`python/vllm_veltra`) with prefix caching. Experimental.
+
+## The small engine (`engines/small`)
+
+Our own. It uses ggml from a fork of llama.cpp (`957aeb2`, MIT), with changes of ours mostly for Metal, and without the folders of backends we don't use. Details: `engines/small/dory/ggml/VENDORED.md`.
